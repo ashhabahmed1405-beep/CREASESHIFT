@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <script>
+    const sharedSection = location.pathname.match(/^\/(home|arena|collection|market)\/?$/);
+    if (sharedSection) history.replaceState(null, "", "/" + location.search + (location.hash || "#" + sharedSection[1]));
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171027">
