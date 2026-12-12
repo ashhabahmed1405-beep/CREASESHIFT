@@ -11,10 +11,6 @@ const PACKS = [
   { tier: "ICON", price: 2400, tagline: "ONE ICON + TWO LOWER", promise: "1 ICON · 2 LEGEND OR LOWER" },
 ];
 const RARITY_WEIGHTS = { COMMON: 50, "MID-RARE": 26, RARE: 15, EPIC: 6, LEGEND: 2.5, ICON: 0.5 };
-const STARTER_NAMES = [
-  "Atharva Taide", "Harpreet Brar", "Shashank Singh", "Vijay Shankar",
-  "Mayank Markande", "Anukul Roy", "Vijaykumar Vyshak", "Mohit Sharma",
-];
 const TIER_ORDER = ["COMMON", "MID-RARE", "RARE", "EPIC", "LEGEND", "ICON"];
 const CHALLENGE_POOL = [
   { key: "runs", title: "MOST IPL RUNS", short: "RUNS", hint: "More career runs takes this round." },
@@ -67,19 +63,10 @@ function readProfile() {
       return merged;
     }
   } catch (_) { /* Start a clean collection when local data is unreadable. */ }
-  const owned = {};
-  for (const name of STARTER_NAMES) {
-    const card = cards.find((entry) => entry.name === name);
-    if (card) owned[card.id] = 1;
-  }
-  while (Object.keys(owned).length < DECK_SIZE) {
-    const next = cards.find((card) => !owned[card.id]);
-    if (!next) break;
-    owned[next.id] = 1;
-  }
-  const fresh = { name: "CAPTAIN", coins: 1500, owned, deck: Object.keys(owned).slice(0, DECK_SIZE), wins: 0, losses: 0, draws: 0, games: 0 };
-  normalizeDeck(fresh);
-  return fresh;
+  const starters = pickHand(cards.filter(card => card.rarity === "COMMON"), DECK_SIZE);
+  const deck = starters.map(card => card.id);
+  const owned = Object.fromEntries(deck.map(id => [id, 1]));
+  return { name: "CAPTAIN", coins: 1500, owned, deck, wins: 0, losses: 0, draws: 0, games: 0 };
 }
 
 function normalizeDeck(target = profile) {
