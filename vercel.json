@@ -1,10 +1,24 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": "game",
   "redirects": [
     {
-      "source": "/",
-      "destination": "/game/index.html",
+      "source": "/game",
+      "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/game/:path*",
+      "destination": "/:path*",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/:section(home|arena|collection|market)",
+      "destination": "/index.html"
     }
   ]
 }
