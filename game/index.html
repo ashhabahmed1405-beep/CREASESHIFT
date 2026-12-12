@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171027">
+  <meta name="description" content="Collect IPL player cards, build your club, and challenge a friend or the house in Crease Shift." />
+  <title>Crease Shift — IPL Card Arena</title>
+  <link rel="icon" href="assets/crease-shift.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-required">
+  <main id="login-screen" aria-labelledby="login-title">
+    <div class="login-card"><div class="login-brand"><img src="assets/crease-shift.svg" width="46" height="46" alt=""><strong>CREASE <em>SHIFT</em></strong></div>
+    <h1 id="login-title">Enter the arena</h1>
+    <button class="button button-primary" id="quick-play" disabled>Create a club ↗</button>
+    <p class="quick-note">Save your club key once. Use it on another device to restore your cards, coins and deck.</p>
+    <p id="quick-status" role="status"></p>
+    <section id="key-setup" hidden><h2>Save your club key</h2><p>This key gives access to your club. Keep a private copy outside this browser.</p>
+    <button id="download-club-key" class="button button-outline">Download club key</button><button id="finish-key" class="button button-primary" disabled>I saved my key · Continue</button></section>
+    <details id="key-restore"><summary>Restore a club with a key</summary><form id="restore-form"><label>Club key<input id="restore-key" type="password" autocomplete="off" required></label><button class="button button-primary">Restore club</button></form></details>
+    <details class="existing-account"><summary>Sign in to an existing account</summary>
+    <form id="login-form">
+      <label>Email<input id="login-email" type="email" autocomplete="email" required></label>
+      <label id="password-label">Password<input id="login-password" type="password" autocomplete="current-password" required></label>
+      <label id="code-label" hidden>One-time email code<input id="login-code" inputmode="numeric" pattern="[0-9]+" autocomplete="one-time-code" disabled></label>
+      <button class="button button-primary" id="login-submit">Sign in</button>
+    </form>
+    <p id="login-status" role="status"></p>
+    <button class="text-link" id="login-switch">Create account with email code</button>
+    <button class="text-link" id="login-resend" type="button" hidden>Resend code</button>
+    </details>
+    <div class="guest-entry"><button class="button button-outline" id="login-guest">Play as guest ↗</button><p>Guest progress is stored locally on this device.</p></div>
+    </div>
+  </main>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" data-route="home" aria-label="Crease Shift home">
+      <img class="crease-mark" src="assets/crease-shift.svg" width="40" height="40" alt="">
+      <span class="brand-name">CREASE<span>SHIFT</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-route="home">DASHBOARD</button>
+      <button class="nav-link" data-route="arena">ARENA</button>
+      <button class="nav-link" data-route="collection">COLLECTION <span id="nav-owned" class="nav-count">0</span></button>
+      <button class="nav-link" data-route="market">MARKET</button>
+    </nav>
+    <div class="header-right">
+      <button id="sound-toggle" class="sound-toggle" aria-pressed="true" aria-label="Game sound">Sound on</button>
+      <button class="wallet" data-wallet title="Open wallet and chests" aria-label="Open wallet and chests"><img class="bc-mark wallet-coin" src="assets/boundary-coin.svg" alt=""><b id="coin-count">0</b><small>BC</small><span class="wallet-plus">+</span></button>
+      <button class="profile-button" id="profile-open"><span class="profile-avatar">R</span><span id="profile-name">ROOKIE</span><span class="chevron">⌄</span></button>
+    </div>
+    <button class="mobile-menu" id="mobile-menu" aria-label="Open menu"><span></span><span></span></button>
+  </header>
+
+  <main id="app" class="app-shell" aria-live="polite">
+    <section class="view active" id="view-home">
+      <div class="home-topline"><span><i class="live-dot"></i> IPL CARD LEAGUE <b>/</b> SEASON ARCHIVE 2008—2026</span><span class="edition-tag">VOL. 01 <b>·</b> 809 PLAYERS</span></div>
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> YOUR CLUB STARTS HERE</p>
+          <h1>OWN THE<br><em>CREASE.</em></h1>
+          <p class="hero-description">Collect IPL players and build your eight-card deck. When the arena calls a stat, send in your match-winner.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" data-route="arena"><span>ENTER THE ARENA</span><b>↗</b></button>
+            <button class="button button-quiet" data-route="collection">VIEW YOUR CLUB <span>→</span></button>
+          </div>
+          <div class="hero-record"><div class="record-avatar-stack"><i>V</i><i>M</i><i>R</i><i>+</i></div><div><b>809 PLAYER CARDS</b><span>Real IPL stats. Your collection.</span></div></div>
+        </div>
+        <div class="hero-art" id="hero-art" aria-label="Featured player card"></div>
+        <div class="hero-side-note"><span>01—26</span><i></i><span>THE ARCHIVE</span></div>
+      </section>
+      <section class="kit-locker"><header><div><h2>Kit locker</h2><p>Win a match to earn a case. Higher tiers take longer to open.</p></div><div class="rank-box"><strong id="rank-line"></strong><small id="rank-detail"></small></div></header><div id="case-rack" class="case-rack"></div><p>Net Bag · 5m &nbsp; / &nbsp; Tour Case · 15m &nbsp; / &nbsp; Pavilion Trunk · 40m &nbsp; / &nbsp; Honours Vault · 90m</p></section>
+      <p id="sync-status" role="status"></p>
+      <section class="quick-stats" aria-label="Club stats">
+        <div class="quick-label"><span class="eyebrow">YOUR CLUB AT A GLANCE</span><small>COLLECT · COMPETE · CLIMB</small></div>
+        <div class="quick-stat"><b id="home-card-count">0</b><span>CARDS OWNED</span></div>
+        <div class="quick-stat"><b id="home-value">0</b><span>CLUB VALUE <small>BC</small></span></div>
+        <div class="quick-stat"><b id="home-wins">0</b><span>ARENA WINS</span></div>
+        <button class="quick-link" data-route="market">GROW YOUR CLUB <span>↗</span></button>
+      </section>
+      <section class="home-lower">
+        <div class="home-feature">
+          <div class="section-kicker"><span>01 / THE GAME</span><span>TOP TRUMPS · IPL EDITION</span></div>
+          <div class="feature-content"><div><h2>ONE STAT<br>CHANGES EVERYTHING.</h2><p>Build an eight-card deck. Practice in Friendly or win five-round Ranked matches to claim a rival card.</p><button class="text-link" data-route="arena">HOW TO PLAY <span>→</span></button></div><div class="feature-stats"><span>5 <b>ROUNDS</b></span><span>8 <b>CARDS IN DECK</b></span></div></div>
+        </div>
+        <button class="home-market" data-route="market"><span class="market-orbit">✳</span><small>THE CARD MARKET</small><strong>YOUR NEXT<br>FAVOURITE.</strong><span class="market-cta">OPEN A PACK <b>↗</b></span><span class="market-note">6 tiers · 3 cards each</span></button>
+      </section>
+      <footer class="site-footer"><span>CREASE SHIFT <b>·</b> FAN-MADE CARD GAME</span><span>PLAYER RECORDS: CRICSHEET <b>·</b> IPL 2008—2026</span><button data-action="credits">IMAGE CREDITS</button></footer>
+    </section>
+
+    <section class="view" id="view-arena">
+      <div class="page-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> MATCH PLAY</p><h1>THE <em>ARENA.</em></h1><p>Five rounds. The arena calls a stat based on the cards still in play.</p></div><div class="arena-badge"><span class="live-dot"></span> 809 PLAYERS IN THE LEAGUE</div></div>
+      <div id="arena-setup" class="arena-setup">
+        <div class="deck-control"><div class="deck-control-copy"><p class="eyebrow">YOUR ACTIVE DECK</p><b><span id="deck-selected-count">8</span><i>/</i>8 CARDS</b><div id="deck-preview" class="deck-preview"></div></div><button id="edit-deck" class="button button-outline"><span>EDIT DECK</span><b>✳</b></button></div>
+        <div class="arena-mode-grid">
+          <article class="mode-card solo-mode"><div class="mode-index"><span>SOLO</span></div><h2>AI MATCH</h2><p>Practice with your deck. Beating the AI earns a timed case containing a player card.</p><div class="mode-meta"><span>5 ROUNDS</span><span>AI OPPONENT</span><span>0 BC · UNRANKED</span></div><button id="start-solo" class="button button-primary"><span>PLAY AI</span><b>↗</b></button></article>
+          <article class="mode-card friend-mode"><div class="mode-index"><span>MATCHMAKING</span></div><h2>ONLINE MATCH</h2><p>Friendly protects your squad. Ranked awards trophies and lets the winner claim a rival card.</p><div class="match-options"><button id="friendly-match" class="button button-outline">Play Friendly</button><button id="show-online" class="button button-primary">Play Ranked</button></div></article>
+        </div>
+        <section class="arena-events" aria-labelledby="events-heading"><h2 id="events-heading">Arena events</h2><div id="event-list"></div><button class="daily-entry" data-puzzle><strong>The Last Over</strong><span>Today’s three-card puzzle · two rounds ↗</span></button><h2>Club rivalries</h2><div id="rivals"></div></section>
+        <div class="rules-strip"><span class="rules-mark">?</span><div><b>HOW A ROUND WORKS</b><span>The arena selects a stat. Both captains choose the strongest matching card left in their eight-card deck. Calls can repeat. Five rounds decide the winner.</span></div><span class="rules-stats">RUNS <i>·</i> SR <i>·</i> SIXES <i>·</i> WICKETS <i>·</i> ECON <i>·</i> HIGH SCORE <i>·</i> BOWLING</span></div>
+      </div>
+      <div id="online-lobby" class="online-lobby hidden">
+        <div class="lobby-head"><div><p class="eyebrow">ONLINE MATCH</p><h2>FINDING <em>AN OPPONENT.</em></h2></div></div>
+        <p id="queue-status" role="status" aria-live="polite"></p>
+        <button id="retry-search" class="button button-primary hidden">RETRY SEARCH</button>
+        <button id="lobby-close" class="button button-outline">CANCEL SEARCH</button>
+      </div>
+      <div id="game-board" class="game-board hidden"></div>
+    </section>
+
+    <section class="view" id="view-collection">
+      <div class="page-heading collection-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL ARCHIVE</p><h1>THE <em>COLLECTION.</em></h1><p>809 players from the 2008—2026 IPL archive. Add them to your club through packs.</p></div><button class="button button-primary" data-route="market"><span>OPEN THE MARKET</span><b>↗</b></button></div>
+      <details class="album-panel"><summary>Cricket albums &amp; card backs</summary><div id="albums"></div></details>
+      <div class="collection-toolbar"><div class="collection-total"><b id="collection-count">0</b><span>OWNED CARDS</span><i></i><b id="collection-unique">0</b><span>UNIQUE</span></div><div class="collection-tools"><label class="search-field"><span>⌕</span><input id="card-search" type="search" placeholder="Find a player or team" autocomplete="off"></label><select id="team-filter" aria-label="Filter by team"><option value="all">All franchises</option></select><select id="rarity-filter" aria-label="Filter by rarity"><option value="all">All rarities</option><option>ICON</option><option>LEGEND</option><option>EPIC</option><option>RARE</option><option>MID-RARE</option><option>COMMON</option></select><label class="owned-only"><input type="checkbox" id="owned-filter"><span>MY CLUB ONLY</span></label></div></div>
+      <div class="collection-summary"><div class="rarity-key"><span class="rarity-dot icon-dot"></span> ICON <span class="rarity-dot legend-dot"></span> LEGEND <span class="rarity-dot epic-dot"></span> EPIC <span class="rarity-dot rare-dot"></span> RARE <span class="rarity-dot mid-rare-dot"></span> MID-RARE <span class="rarity-dot common-dot"></span> COMMON</div><span id="result-count">809 CARDS IN ARCHIVE</span></div>
+      <div id="collection-grid" class="collection-grid"></div>
+      <div id="collection-empty" class="empty-state hidden"><span>NO CARDS ON THIS SCORECARD.</span><button class="text-link" id="clear-filters">CLEAR FILTERS →</button></div>
+    </section>
+
+    <section class="view" id="view-market">
+      <div class="page-heading market-heading"><div><p class="eyebrow"><span class="eyebrow-line"></span> THE TRANSFER WINDOW</p><h1>THE <em>MARKET.</em></h1><p>Scout your next signing or send a player to the transfer desk.</p></div><div class="market-balance"><span>YOUR BALANCE</span><b><img class="bc-mark" src="assets/boundary-coin.svg" alt=""><strong id="market-balance-amount">0</strong><small>BC</small></b></div></div>
+      <nav class="market-switch" aria-label="Market sections"><button data-market-panel="packs" aria-pressed="true">Player packs</button><button data-market-panel="sell" aria-pressed="false">Sell players</button><button data-market-panel="coins" aria-pressed="false">Buy BC</button></nav>
+      <section id="market-packs">
+      <div class="market-intro"><p class="eyebrow">SIX TIERS <span>·</span> THREE CARDS PER PACK</p><h2>CHOOSE YOUR<br><em>RARITY.</em></h2><p>Above Common, every pack guarantees one card from its named tier. Its other two cards come from lower tiers.</p></div><div id="pack-store-grid" class="pack-store-grid"></div>      </section>
+      <section id="market-sell" hidden>
+        <div class="market-intro"><h2>TRANSFER <em>DESK.</em></h2><p>Sell one copy for 10% of its listed value. Keep eight different players available for your match deck.</p></div>
+        <label class="search-field desk-search"><span>⌕</span><input id="sale-search" type="search" placeholder="Search your players" aria-label="Search players to sell"></label>
+        <div id="sale-list" class="sale-list"></div>
+      </section>
+      <section id="market-coins" hidden><div class="market-intro"><h2>BOUNDARY <em>BANK.</em></h2><p>Demo top-ups add virtual BC to this browser. No payment is taken.</p></div><div id="coin-offers" class="coin-offers"></div></section>
+      <footer class="site-footer"><span>BOUNDARY COINS HAVE NO REAL-WORLD VALUE.</span><span>COLLECTIBLE GAME · FAN-MADE</span><button data-action="credits">IMAGE CREDITS</button></footer>
+    </section>
+  </main>
+
+  <div id="modal-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="data/catalogue.js" defer></script>
+  <script src="assets/peerjs/peerjs.min.js" defer></script>
+  <script src="assets/supabase/client.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="arena-features.js" defer></script>
+  <script src="auth.js" defer></script>
+</body>
+</html>
